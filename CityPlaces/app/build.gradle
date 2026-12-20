@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application' version '8.11.1'
+}
+
+android {
+    namespace 'ru.iqratich.cityplaces'
+    compileSdk 36
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    defaultConfig {
+        applicationId 'ru.iqratich.cityplaces'
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'FSQ_KEY', groovy.json.JsonOutput.toJson(providers.gradleProperty('FSQ_KEY').getOrElse(''))
+    }
+    buildFeatures { buildConfig true }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
